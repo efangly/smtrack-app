@@ -74,7 +74,7 @@ class _MachineListState extends State<MachineList> {
                     maxHeight: Responsive.isTablet ? 400 : 64,
                   ),
                   child: CachedNetworkImage(
-                    imageUrl: device.devices[index].positionPic ?? URL.DEFAULT_PIC,
+                    imageUrl: device.devices[index].positionPic ?? AppUrl.defaultPic,
                     placeholder: (context, url) => const CircularProgressIndicator(color: Colors.white70),
                     errorWidget: (context, url, error) => const Icon(Icons.error),
                     fit: BoxFit.fill,

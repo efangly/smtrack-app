@@ -60,9 +60,9 @@ class ScheduleSetting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isAllDay = firstDay == "ALL" && secondDay == "ALL" && thirdDay == "ALL" ? true : false;
-    List<String> firstDays = Timer.day.where((d) => d != secondDay && d != thirdDay || d == "OFF").toList();
-    List<String> secondDays = Timer.day.where((d) => d != firstDay && d != thirdDay || d == "OFF").toList();
-    List<String> thirdDays = Timer.day.where((d) => d != firstDay && d != secondDay || d == "OFF").toList();
+    List<String> firstDays = AppTimer.days.where((d) => d != secondDay && d != thirdDay || d == "OFF").toList();
+    List<String> secondDays = AppTimer.days.where((d) => d != firstDay && d != thirdDay || d == "OFF").toList();
+    List<String> thirdDays = AppTimer.days.where((d) => d != firstDay && d != secondDay || d == "OFF").toList();
     TextStyle style = TextStyle(fontSize: Responsive.isTablet ? 24 : 18, color: Colors.white70, fontWeight: FontWeight.bold);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +196,7 @@ class ScheduleSetting extends StatelessWidget {
                   inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                   menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                   onSelected: (String? value) => onFirstHour(value!),
-                  dropdownMenuEntries: Timer.hour.map<DropdownMenuEntry<String>>((String value) {
+                  dropdownMenuEntries: AppTimer.hours.map<DropdownMenuEntry<String>>((String value) {
                     return DropdownMenuEntry<String>(
                       value: value,
                       label: value,
@@ -211,7 +211,7 @@ class ScheduleSetting extends StatelessWidget {
                   inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                   menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                   onSelected: (String? value) => onFirstMinute(value!),
-                  dropdownMenuEntries: Timer.minute.map<DropdownMenuEntry<String>>((String value) {
+                  dropdownMenuEntries: AppTimer.minutes.map<DropdownMenuEntry<String>>((String value) {
                     return DropdownMenuEntry<String>(
                       value: value,
                       label: value,
@@ -237,7 +237,7 @@ class ScheduleSetting extends StatelessWidget {
                   inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                   menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                   onSelected: (String? value) => onSecondHour(value!),
-                  dropdownMenuEntries: Timer.hour.map<DropdownMenuEntry<String>>((String value) {
+                  dropdownMenuEntries: AppTimer.hours.map<DropdownMenuEntry<String>>((String value) {
                     return DropdownMenuEntry<String>(
                       value: value,
                       label: value,
@@ -252,7 +252,7 @@ class ScheduleSetting extends StatelessWidget {
                   inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                   menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                   onSelected: (String? value) => onSecondMinute(value!),
-                  dropdownMenuEntries: Timer.minute.map<DropdownMenuEntry<String>>((String value) {
+                  dropdownMenuEntries: AppTimer.minutes.map<DropdownMenuEntry<String>>((String value) {
                     return DropdownMenuEntry<String>(
                       value: value,
                       label: value,
@@ -278,7 +278,7 @@ class ScheduleSetting extends StatelessWidget {
                   inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                   menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                   onSelected: (String? value) => onThirdHour(value!),
-                  dropdownMenuEntries: Timer.hour.map<DropdownMenuEntry<String>>((String value) {
+                  dropdownMenuEntries: AppTimer.hours.map<DropdownMenuEntry<String>>((String value) {
                     return DropdownMenuEntry<String>(
                       value: value,
                       label: value,
@@ -293,7 +293,7 @@ class ScheduleSetting extends StatelessWidget {
                   inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                   menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                   onSelected: (String? value) => onThirdMinute(value!),
-                  dropdownMenuEntries: Timer.minute.map<DropdownMenuEntry<String>>((String value) {
+                  dropdownMenuEntries: AppTimer.minutes.map<DropdownMenuEntry<String>>((String value) {
                     return DropdownMenuEntry<String>(
                       value: value,
                       label: value,

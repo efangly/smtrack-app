@@ -11,57 +11,86 @@ import 'package:temp_noti/src/models/models.dart';
 import 'package:temp_noti/src/widgets/utils/preference.dart';
 import 'package:temp_noti/src/configs/route.dart' as custom_route;
 
+/// Singleton API client for making HTTP requests
+///
+/// Handles authentication, token refresh, and all API calls
 class Api {
+  // Singleton instance
+  static final Api _instance = Api._internal();
+  factory Api() => _instance;
+
   final Dio _dio = Dio();
   final ConfigStorage _tokenStorage = ConfigStorage();
 
-  Api() {
+  Api._internal() {
+    _setupInterceptors();
+  }
+
+  /// Configure Dio interceptors for auth and error handling
+  void _setupInterceptors() {
     _dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) async {
-        final accessToken = await _tokenStorage.getAccessToken();
-        if (accessToken != null) {
-          options.headers['Authorization'] = 'Bearer $accessToken';
-        }
-        options.baseUrl = URL.BASE_URL;
-        options.validateStatus = (status) => status != null && status < 400;
-        options.headers["Content-Type"] = "application/json";
-        options.connectTimeout = Timer.CONNECT_TIMEOUT;
-        options.receiveTimeout = Timer.RECEIVE_TIMEOUT;
-        return handler.next(options);
-      },
-      onResponse: (response, handler) {
-        return handler.next(response);
-      },
-      onError: (DioException error, handler) async {
-        if (error.response?.statusCode == 401 && !error.requestOptions.path.contains('/auth/refresh')) {
-          try {
-            final newToken = await refreshToken();
-            if (newToken != null) {
-              final newRequest = error.requestOptions;
-              newRequest.headers['Authorization'] = 'Bearer $newToken';
-              newRequest.baseUrl = URL.BASE_URL;
-              newRequest.validateStatus = (status) => status != null && status < 400;
-              newRequest.headers["Content-Type"] = "application/json";
-              newRequest.connectTimeout = Timer.CONNECT_TIMEOUT;
-              newRequest.receiveTimeout = Timer.RECEIVE_TIMEOUT;
-              final response = await _dio.fetch(newRequest);
-              return handler.resolve(response);
-            } else {
-              await _tokenStorage.clearTokens();
-              custom_route.Route.navigatorKey.currentState?.pushNamedAndRemoveUntil('/login', (route) => false);
-              return;
-            }
-          } catch (err) {
-            await _tokenStorage.clearTokens();
-            custom_route.Route.navigatorKey.currentState?.pushNamedAndRemoveUntil('/login', (route) => false);
-            return;
-          }
-        }
-        return handler.next(error);
-      },
+      onRequest: _onRequest,
+      onResponse: (response, handler) => handler.next(response),
+      onError: _onError,
     ));
   }
 
+  /// Request interceptor - adds auth token and default headers
+  Future<void> _onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    final accessToken = await _tokenStorage.getAccessToken();
+    if (accessToken != null) {
+      options.headers['Authorization'] = 'Bearer $accessToken';
+    }
+    _applyDefaultOptions(options);
+    return handler.next(options);
+  }
+
+  /// Apply default request options
+  void _applyDefaultOptions(RequestOptions options) {
+    options.baseUrl = AppUrl.baseUrl;
+    options.validateStatus = (status) => status != null && status < 400;
+    options.headers['Content-Type'] = 'application/json';
+    options.connectTimeout = AppTimer.connectTimeout;
+    options.receiveTimeout = AppTimer.receiveTimeout;
+  }
+
+  /// Error interceptor - handles 401 and token refresh
+  Future<void> _onError(DioException error, ErrorInterceptorHandler handler) async {
+    if (_shouldRefreshToken(error)) {
+      final result = await _handleTokenRefresh(error);
+      if (result != null) {
+        return handler.resolve(result);
+      }
+      return; // Already redirected to login
+    }
+    return handler.next(error);
+  }
+
+  /// Check if we should attempt token refresh
+  bool _shouldRefreshToken(DioException error) {
+    return error.response?.statusCode == 401 && !error.requestOptions.path.contains('/auth/refresh');
+  }
+
+  /// Handle token refresh and retry the failed request
+  Future<Response?> _handleTokenRefresh(DioException error) async {
+    try {
+      final newToken = await refreshToken();
+      if (newToken != null) {
+        final newRequest = error.requestOptions;
+        newRequest.headers['Authorization'] = 'Bearer $newToken';
+        _applyDefaultOptions(newRequest);
+        return await _dio.fetch(newRequest);
+      }
+    } catch (err) {
+      if (kDebugMode) print('Token refresh failed: $err');
+    }
+
+    await _tokenStorage.clearTokens();
+    custom_route.Route.navigatorKey.currentState?.pushNamedAndRemoveUntil('/login', (route) => false);
+    return null;
+  }
+
+  /// Refresh the access token using refresh token
   Future<String?> refreshToken() async {
     try {
       final String? refreshToken = await _tokenStorage.getRefreshToken();

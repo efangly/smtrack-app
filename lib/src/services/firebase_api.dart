@@ -78,7 +78,7 @@ class FirebaseApi {
   }
 
   Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-    if (kDebugMode) {
+    if (kDebugMode && message.notification != null) {
       print("Bg Message: ${message.notification?.title}");
       print("Bg Message: ${message.notification?.body}");
       print("Bg Message: ${message.data.toString()}");

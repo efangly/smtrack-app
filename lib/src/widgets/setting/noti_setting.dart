@@ -93,7 +93,7 @@ class NotiSetting extends StatelessWidget {
                 inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                 menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                 onSelected: (String? value) => onFirstMsgDelay(value!),
-                dropdownMenuEntries: Timer.timeList.map<DropdownMenuEntry<String>>((String value) {
+                dropdownMenuEntries: AppTimer.timeList.map<DropdownMenuEntry<String>>((String value) {
                   return DropdownMenuEntry<String>(
                     value: value,
                     label: value,
@@ -118,7 +118,7 @@ class NotiSetting extends StatelessWidget {
                 inputDecorationTheme: TextInputStyle.inputDecorationStyle,
                 menuStyle: MenuStyle(backgroundColor: WidgetStateProperty.all(Colors.blue)),
                 onSelected: (String? value) => onRepeat(value!),
-                dropdownMenuEntries: Timer.timeList.map<DropdownMenuEntry<String>>((String value) {
+                dropdownMenuEntries: AppTimer.timeList.map<DropdownMenuEntry<String>>((String value) {
                   return DropdownMenuEntry<String>(
                     value: value,
                     label: value,
