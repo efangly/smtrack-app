@@ -5,6 +5,15 @@ import 'package:flutter/foundation.dart';
 import 'package:temp_noti/src/widgets/utils/snackbar.dart';
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  if (kDebugMode) {
+    print("Bg Message: ${message.notification?.title}");
+    print("Bg Message: ${message.notification?.body}");
+    print("Bg Message: ${message.data.toString()}");
+  }
+}
+
 class FirebaseApi {
   final firebaseMessaging = FirebaseMessaging.instance;
   String? apnsToken;
@@ -74,14 +83,6 @@ class FirebaseApi {
       print("Message: ${message.notification?.title}");
       print("Message: ${message.notification?.body}");
       print("Message: ${message.data.toString()}");
-    }
-  }
-
-  Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-    if (kDebugMode && message.notification != null) {
-      print("Bg Message: ${message.notification?.title}");
-      print("Bg Message: ${message.notification?.body}");
-      print("Bg Message: ${message.data.toString()}");
     }
   }
 }
