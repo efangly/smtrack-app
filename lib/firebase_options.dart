@@ -59,11 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBSfbU9Yl-OxKho7hd9z3UL3aGq2F9xjqk',
-    appId: '1:817583103540:ios:cd2214419fa6b3e1ca7461',
+    appId: '1:817583103540:ios:a4ace3ef894ac899ca7461',
     messagingSenderId: '817583103540',
     projectId: 'smtemp-f7de5',
     storageBucket: 'smtemp-f7de5.firebasestorage.app',
-    iosBundleId: 'com.thanes.tempNoti.RunnerTests',
+    iosBundleId: 'com.thanes.temp-noti',
   );
 
 }
