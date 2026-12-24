@@ -49,6 +49,21 @@ class DeviceId {
     this.probe = const [],
   });
 
+  /// Factory constructor for empty device
+  factory DeviceId.empty() => DeviceId(
+        hospital: "",
+        hospitalName: "",
+        id: "",
+        name: "",
+        online: false,
+        position: "",
+        staticName: "",
+        status: false,
+        ward: "",
+        wardName: "",
+        probe: const [],
+      );
+
   DeviceId.fromJson(Map<String, dynamic> json) {
     hospital = json['hospital'];
     hospitalName = json['hospitalName'];

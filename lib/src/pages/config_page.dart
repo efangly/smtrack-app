@@ -65,8 +65,14 @@ class _ConfigPageState extends State<ConfigPage> with SingleTickerProviderStateM
             future: api.getDeviceById(arguments['serial']),
             builder: (context, snapshot) {
               if (snapshot.hasError) {
-                ShowSnackbar.snackbar(ContentType.failure, "ผิดพลาด", "ไม่สามารถโหลดข้อมูลได้");
-                Navigator.pop(context);
+                // Snackbar and pop are not allowed while building
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  // isCurrent stops a rebuild from popping a second page
+                  if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
+                  ShowSnackbar.snackbar(ContentType.failure, "ผิดพลาด", "ไม่สามารถโหลดข้อมูลได้");
+                  Navigator.pop(context);
+                });
+                return const SizedBox.shrink();
               }
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: TextInputStyle.loading);

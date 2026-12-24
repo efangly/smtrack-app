@@ -9,7 +9,7 @@ class SubtitleList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    IconData batteryIcon() {
+    FaIconData batteryIcon() {
       if (deviceInfo!.log!.isEmpty) {
         return FontAwesomeIcons.batteryEmpty;
       } else if (deviceInfo!.log!.first.battery! > 80) {

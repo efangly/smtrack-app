@@ -1,6 +1,8 @@
-// ignore_for_file: constant_identifier_names
+/// Application URL configuration
+class AppUrl {
+  /// Base URL for API endpoints
+  static const String baseUrl = "https://tms.siamatic.co.th/smtrack";
 
-class URL {
-  static const String BASE_URL = "https://tms.siamatic.co.th/smtrack";
-  static const String DEFAULT_PIC = "https://drive.siamatic.co.th/media/image/default-pic.png";
+  /// Default user profile picture URL
+  static const String defaultPic = "https://drive.siamatic.co.th/media/image/default-pic.png";
 }

@@ -14,7 +14,7 @@ class UsersState extends Equatable {
 
   const UsersState({
     this.display = "",
-    this.pic = URL.DEFAULT_PIC,
+    this.pic = AppUrl.defaultPic,
     this.role = "GUEST",
     this.id = "",
     this.username = "",

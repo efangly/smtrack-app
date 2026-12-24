@@ -19,7 +19,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   void _onLoadNotification(GetAllNotifications event, Emitter<NotificationsState> emit) async {
     try {
       List<NotiList> notifications = await api.getNotification();
-      emit(state.copyWith(notifications: notifications));
+      emit(state.copyWith(notifications: notifications, isError: false));
     } on Exception catch (e) {
       emit(state.copyWith(isError: true));
       if (kDebugMode) print(e);
@@ -29,7 +29,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   void _onLoadLegacyNotification(GetLegacyNotifications event, Emitter<NotificationsState> emit) async {
     try {
       List<LegacyNotificationList> legacyNotification = await api.getLegacyNotification();
-      emit(state.copyWith(legacyNotifications: legacyNotification));
+      emit(state.copyWith(legacyNotifications: legacyNotification, isError: false));
     } on Exception catch (e) {
       emit(state.copyWith(isError: true));
       if (kDebugMode) print(e);
