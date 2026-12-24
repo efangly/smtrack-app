@@ -61,14 +61,16 @@ class Api {
       if (result != null) {
         return handler.resolve(result);
       }
-      return; // Already redirected to login
+      // Already redirected to login; still complete the request so callers don't hang
     }
     return handler.next(error);
   }
 
   /// Check if we should attempt token refresh
   bool _shouldRefreshToken(DioException error) {
-    return error.response?.statusCode == 401 && !error.requestOptions.path.contains('/auth/refresh');
+    final path = error.requestOptions.path;
+    // A 401 from login means wrong credentials, not an expired token
+    return error.response?.statusCode == 401 && !path.contains('/auth/refresh') && !path.contains('/auth/login');
   }
 
   /// Handle token refresh and retry the failed request
@@ -150,8 +152,8 @@ class Api {
         throw Exception('Failed to login');
       }
     } on DioException catch (error) {
-      if (kDebugMode) print(error.response?.data['message'] ?? error);
-      throw Exception(error.response?.data['message'] ?? 'Unknown error occurred');
+      if (kDebugMode) print(error.response?.data ?? error);
+      throw Exception(error.response?.statusCode == 401 ? 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง' : 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้');
     }
   }
 

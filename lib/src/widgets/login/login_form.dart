@@ -32,6 +32,7 @@ class _LoginFormState extends State<LoginForm> {
     try {
       await api.checkLogin(usernameController.text, passwordController.text);
       isLogin = false;
+      if (!mounted) return;
       setState(() {
         loginBtnText = "ลงชื่อเข้าใช้";
         usernameController.clear();
@@ -39,8 +40,10 @@ class _LoginFormState extends State<LoginForm> {
         Navigator.pushNamedAndRemoveUntil(context, custom_route.Route.home, (route) => false);
       });
     } on Exception catch (e) {
+      ShowSnackbar.snackbar(ContentType.failure, "ผิดพลาด", e.toString().replaceFirst('Exception: ', ''));
+      if (!mounted) return;
       setState(() {
-        ShowSnackbar.snackbar(ContentType.failure, "ผิดพลาด", e.toString());
+        passwordController.clear();
         loginBtnText = "ลงชื่อเข้าใช้";
         isLogin = false;
       });
