@@ -68,7 +68,8 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
   }
 
   void _onClearDevices(ClearDevices event, Emitter<DevicesState> emit) {
-    emit(state.copyWith(devices: [], legacyDevice: []));
+    // Full reset, so the next user never inherits the previous user's ward
+    emit(const DevicesState());
   }
 
   void _onClearDevice(ClearDevice event, Emitter<DevicesState> emit) {

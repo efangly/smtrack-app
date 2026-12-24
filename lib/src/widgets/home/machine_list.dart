@@ -37,13 +37,15 @@ class _MachineListState extends State<MachineList> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DevicesBloc, DevicesState>(
+    return BlocConsumer<DevicesBloc, DevicesState>(
+      // Snackbars can only be shown from a listener, never while building
+      listenWhen: (previous, current) => !previous.isError && current.isError,
+      listener: (context, _) {
+        context.read<DevicesBloc>().add(const DeviceError(false));
+        ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้");
+      },
       builder: (context, device) {
         ward = device.wardId;
-        if (device.isError) {
-          context.read<DevicesBloc>().add(const DeviceError(false));
-          ShowSnackbar.snackbar(ContentType.failure, "เกิดข้อผิดพลาด", "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้");
-        }
         if (device.devices.isEmpty) {
           return const Center(child: Text("ไม่พบอุปกรณ์", style: TextStyle(color: Colors.white70, fontSize: 20)));
         } else {
